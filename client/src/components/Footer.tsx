@@ -1,5 +1,6 @@
 import React from 'react';
 import Logo from './Logo';
+import { ui } from '../content';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -23,7 +24,7 @@ export default function Footer() {
           textTransform: 'uppercase', opacity: 0.3,
         }}
       >
-        © {year} Thayana · Feito com ♥
+        © {year} Thayana · {ui.footer.madeWith}
       </span>
     </footer>
   );

@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { useAnimatedCounter } from '../hooks/useAnimatedCounter';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
-import { profile } from '../content/profile';
+import { profile, ui } from '../content';
 
 const BIO_WORDS = profile.bio.split(' ');
 
@@ -38,7 +38,7 @@ export default function About() {
       <div ref={trackRef} className="about__track">
         <div className="about__sticky container">
           <div className="hw-label" style={{ marginBottom: 32 }}>
-            <span className="hw-led" /> Sobre // Bio
+            <span className="hw-led" /> {ui.about.label}
           </div>
 
           <h2 style={{
@@ -46,7 +46,7 @@ export default function About() {
             fontSize: isMobile ? 28 : 36,
             fontWeight: 700, margin: '0 0 24px',
           }}>
-            Sobre mim
+            {ui.about.title}
           </h2>
 
           <p className="about__bio">

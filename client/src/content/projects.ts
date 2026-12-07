@@ -1,11 +1,10 @@
-export type ProjectStatus = 'No ar' | 'Em desenvolvimento';
-
 export interface Project {
   slug: string;
   name: string;
   summary: string;
   stack: string[];
-  status: ProjectStatus;
+  /** Shown in the badge; ui.projects.liveStatus gets the live style */
+  status: string;
   repoUrl: string;
   liveUrl?: string;
 }
