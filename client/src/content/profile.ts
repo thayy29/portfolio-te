@@ -9,9 +9,9 @@ export const profile = {
   intro: 'Crio apps em React e React Native para saúde, varejo e logística desde 2020.',
   /** About section text; words light up one by one on scroll */
   bio:
-    'Trabalhei com marketing antes de virar desenvolvedora. Hoje faço apps ' +
-    'web e mobile para saúde e varejo. Também produzo música eletrônica, e o ' +
-    'Rumo, meu projeto pessoal, é um app para quem produz.',
+    'Saí do marketing para o código e fiquei. Hoje faço apps web e mobile ' +
+    'para saúde e varejo. No resto do tempo, produzo música eletrônica, e às ' +
+    'vezes as duas coisas viram um projeto só, como o Rumo.',
   role: 'Desenvolvedora Front-end e Mobile',
   employer: 'Avanade',
   location: 'São Paulo, BR',
