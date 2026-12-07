@@ -14,7 +14,8 @@ Portfolio pessoal inspirado na estética hardware do **Teenage Engineering KO II
 - **Design Hardware Aesthetic** — Panels com parafusos, LEDs pulsantes, bezels e sombras inset inspirados no KO II
 - **3-Color Palette** — Cream (`#F2F0EB`), Near-black (`#1A1A1A`), Orange (`#FF6B2C`)
 - **Dark/Light Theme** — Toggle com persistência em localStorage
-- **GitHub Integration** — Avatar, bio, repositórios e contadores reais via GitHub API
+- **Conteúdo curado** — Apresentação e projetos em `client/src/content/`, versionados no repositório: o site nunca abre vazio se uma API estiver lenta ou fora do ar
+- **GitHub Integration** — Contadores reais via GitHub API
 - **SoundCloud Widget** — Player discreto com músicas via oEmbed API (desktop)
 - **Seção Music** — Playlists públicas com o embed oficial do Spotify e últimas faixas com o widget oficial do SoundCloud
 - **Animated Counters** — Contadores animados com easing para dados reais do GitHub
@@ -43,14 +44,17 @@ portfolio-te/
 │   │   │   ├── MobileMenu.tsx # Menu overlay mobile
 │   │   │   ├── Nav.tsx        # Nav pill sticky + theme toggle
 │   │   │   ├── ParticleBackground.tsx # Particle network Canvas
-│   │   │   ├── Projects.tsx   # Cards de repos GitHub
+│   │   │   ├── Projects.tsx   # Cards dos projetos curados
 │   │   │   ├── SoundCloudWidget.tsx   # Player SoundCloud (desktop)
 │   │   │   ├── StatusBar.tsx  # Barra superior com clima
 │   │   │   ├── TechStack.tsx  # Tags de tecnologias
 │   │   │   └── Ticker.tsx     # Ticker animado de keywords
+│   │   ├── content/           # Textos e dados do site (fonte da verdade)
+│   │   │   ├── profile.ts     # Nome, headline, cargo, links
+│   │   │   └── projects.ts    # Projetos em destaque
 │   │   ├── hooks/             # Custom React hooks
 │   │   │   ├── useAnimatedCounter.ts  # Contador com easing
-│   │   │   ├── useGitHub.ts           # Profile + repos GitHub
+│   │   │   ├── useGitHub.ts           # Profile GitHub (contadores)
 │   │   │   ├── useScrollReveal.ts     # IntersectionObserver
 │   │   │   ├── useSoundCloud.ts       # oEmbed SoundCloud
 │   │   │   ├── useTheme.ts            # Dark/light toggle
