@@ -790,6 +790,16 @@ body::before {
   transition: border-color 0.3s, background 0.3s;
 }
 .theme-toggle:hover { border-color: var(--accent); }
+
+/* Same box as the theme toggle, so the two read as one control group */
+.lang-switch {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 1px solid var(--pill-line); color: inherit;
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  transition: border-color 0.3s, background 0.3s;
+}
+.lang-switch:hover, .lang-switch:focus-visible { border-color: var(--accent); }
 body.dark .icon-sun { display: block; }
 body.dark .icon-moon { display: none; }
 body:not(.dark) .icon-sun { display: none; }

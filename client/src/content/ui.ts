@@ -9,6 +9,8 @@ export const ui = {
     theme: 'Alternar tema claro e escuro',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
+    /** Link to the other language's page */
+    language: { label: 'EN', href: '/en', lang: 'en', title: 'Read in English' },
     links: {
       experience: 'Experiência',
       projects: 'Projetos',

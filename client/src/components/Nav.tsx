@@ -63,6 +63,17 @@ export default function Nav() {
         </ul>
 
         <div className="nav__actions">
+          <a
+            href={ui.nav.language.href}
+            hrefLang={ui.nav.language.lang}
+            lang={ui.nav.language.lang}
+            title={ui.nav.language.title}
+            aria-label={ui.nav.language.title}
+            className="lang-switch"
+          >
+            {ui.nav.language.label}
+          </a>
+
           <button className="theme-toggle" onClick={toggle} aria-label={ui.nav.theme}>
             <span className="icon-moon" aria-hidden="true">☽</span>
             <span className="icon-sun" aria-hidden="true">☀</span>

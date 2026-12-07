@@ -11,6 +11,7 @@ export const uiEn: UiCopy = {
     theme: 'Toggle light and dark theme',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    language: { label: 'PT', href: '/', lang: 'pt-BR', title: 'Ler em português' },
     links: {
       experience: 'Experience',
       projects: 'Projects',
