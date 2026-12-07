@@ -4,7 +4,11 @@
  */
 export const profile = {
   name: 'Thayana',
-  role: 'Frontend Developer · UI/UX · Creative Technologist',
+  headline:
+    'Interfaces React e React Native para operações que não podem parar: logística, saúde e varejo.',
+  role: 'Desenvolvedora Front-end e Mobile',
+  employer: 'Avanade',
+  since: 2020,
   location: 'São Paulo, BR',
   avatarUrl: 'https://github.com/thayy29.png',
   links: {

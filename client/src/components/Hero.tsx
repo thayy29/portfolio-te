@@ -69,20 +69,11 @@ export default function Hero() {
         {/* Headline */}
         <div className="hero__layer" style={{ ...depth(22), width: '100%' }}>
           <div className="hw-label" style={{ marginBottom: 12 }}>
-            <span className="hw-led" /> DEV.FRONTEND
+            <span className="hw-led" /> {profile.name} {'//'} Front-end &amp; Mobile
           </div>
-          <h1 style={{
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: 'clamp(32px, 4.5vw, 56px)',
-            fontWeight: 700, lineHeight: 1.1, margin: '0 0 16px',
-          }}>
-            {profile.name}
-          </h1>
-          <p style={{
-            fontSize: 'clamp(15px, 1.4vw, 18px)',
-            opacity: 0.7, lineHeight: 1.6, margin: 0, maxWidth: 520,
-          }}>
-            {profile.role}
+          <h1 className="hero__headline">{profile.headline}</h1>
+          <p className="hero__role">
+            {profile.role} · {profile.employer} · desde {profile.since}
           </p>
         </div>
 
