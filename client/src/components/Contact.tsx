@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
+import { profile } from '../content/profile';
 
 const FIELDS = [
   { name: 'name', label: 'Seu nome', type: 'text', autoComplete: 'name' },
@@ -96,6 +97,9 @@ export default function Contact() {
                     {social.label} ↗
                   </a>
                 ))}
+                <a href={profile.resumeUrl} className="social-dark" download="Thayana-Classo-CV.pdf">
+                  CV (PDF) ↓
+                </a>
               </div>
             </div>
           </div>

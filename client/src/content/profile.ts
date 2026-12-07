@@ -11,6 +11,8 @@ export const profile = {
   employer: 'Avanade',
   location: 'São Paulo, BR',
   avatarUrl: 'https://github.com/thayy29.png',
+  /** English resume, served from client/public */
+  resumeUrl: '/thayana-classo-cv.pdf',
   links: {
     github: 'https://github.com/thayy29',
     linkedin: 'https://www.linkedin.com/in/thaysoares/',

@@ -84,8 +84,8 @@ export default function Hero() {
           <a href="#projects" className="btn-primary">
             ▸ Ver Projetos
           </a>
-          <a href="#contact" className="btn-ghost">
-            Contato
+          <a href={profile.resumeUrl} className="btn-ghost" download="Thayana-Classo-CV.pdf">
+            ↓ Baixar CV
           </a>
         </div>
 
