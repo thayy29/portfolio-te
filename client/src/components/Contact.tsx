@@ -75,9 +75,9 @@ export default function Contact() {
         <div className="contact__grid">
           <div className="contact__intro">
             <h2 className="contact__headline">
-              <span>Vamos falar</span>
-              <span>sobre o seu</span>
-              <span className="contact__headline-accent">próximo projeto</span>
+              <span>Quer conversar?</span>
+              <span>Minha caixa de entrada</span>
+              <span className="contact__headline-accent">está aberta.</span>
             </h2>
 
             <div className="contact__reach">
