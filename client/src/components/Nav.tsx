@@ -52,6 +52,15 @@ export default function Nav() {
           <Logo />
         </a>
 
+        {/* Wide screens show the links right in the bar; the menu button takes over below 900px */}
+        <ul className="nav__inline">
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} className="nav__inline-link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+
         <div className="nav__actions">
           <button className="theme-toggle" onClick={toggle} aria-label="Alternar tema claro e escuro">
             <span className="icon-moon" aria-hidden="true">☽</span>
