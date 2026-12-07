@@ -10,6 +10,12 @@ export const profile = {
   role: 'Desenvolvedora Front-end e Mobile',
   employer: 'Avanade',
   location: 'São Paulo, BR',
+  /** Career numbers for the About section; every figure must match the resume */
+  stats: [
+    { value: 5, suffix: '+', label: 'Anos de experiência' },
+    { value: 4, label: 'Clientes de grande porte' },
+    { text: 'Web + Mobile', label: 'React e React Native' },
+  ],
   avatarUrl: 'https://github.com/thayy29.png',
   /** English resume, served from client/public */
   resumeUrl: '/thayana-classo-cv.pdf',
