@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Logo from './Logo';
 import { useTheme } from '../hooks/useTheme';
+import { ui } from '../content/ui';
 
 const LINKS = [
-  { href: '#experience', label: 'Experiência' },
-  { href: '#projects', label: 'Projetos' },
-  { href: '#about', label: 'Sobre' },
-  { href: '#music', label: 'Música' },
-  { href: '#contact', label: 'Contato' },
+  { href: '#experience', label: ui.nav.links.experience },
+  { href: '#projects', label: ui.nav.links.projects },
+  { href: '#about', label: ui.nav.links.about },
+  { href: '#music', label: ui.nav.links.music },
+  { href: '#contact', label: ui.nav.links.contact },
 ];
 
 const CLOSE_ON_SCROLL_PX = 40;
@@ -46,9 +47,9 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <nav ref={navRef} className={`nav ${open ? 'is-open' : ''}`} aria-label="Principal">
+    <nav ref={navRef} className={`nav ${open ? 'is-open' : ''}`} aria-label={ui.nav.label}>
       <div className="nav__bar">
-        <a href="#hero" aria-label="Voltar ao início" className="nav__logo">
+        <a href="#hero" aria-label={ui.nav.home} className="nav__logo">
           <Logo />
         </a>
 
@@ -62,7 +63,7 @@ export default function Nav() {
         </ul>
 
         <div className="nav__actions">
-          <button className="theme-toggle" onClick={toggle} aria-label="Alternar tema claro e escuro">
+          <button className="theme-toggle" onClick={toggle} aria-label={ui.nav.theme}>
             <span className="icon-moon" aria-hidden="true">☽</span>
             <span className="icon-sun" aria-hidden="true">☀</span>
           </button>
@@ -71,7 +72,7 @@ export default function Nav() {
             ref={menuButtonRef}
             className="nav__menu-button"
             onClick={() => setOpen((prev) => !prev)}
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={open ? ui.nav.closeMenu : ui.nav.openMenu}
             aria-expanded={open}
             aria-controls="nav-panel"
           >

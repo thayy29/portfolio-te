@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
 import { profile } from '../content/profile';
+import { ui } from '../content/ui';
 
 const FIELDS = [
-  { name: 'name', label: 'Seu nome', type: 'text', autoComplete: 'name' },
-  { name: 'email', label: 'Seu e-mail', type: 'email', autoComplete: 'email' },
-  { name: 'message', label: 'Sua mensagem', type: 'textarea' },
+  { name: 'name', label: ui.contact.fields.name, type: 'text', autoComplete: 'name' },
+  { name: 'email', label: ui.contact.fields.email, type: 'email', autoComplete: 'email' },
+  { name: 'message', label: ui.contact.fields.message, type: 'textarea' },
 ];
 
 const SOCIALS = [
@@ -21,12 +22,7 @@ const FORM_ENDPOINT = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : 
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-const SUBMIT_LABEL: Record<Status, string> = {
-  idle: '▸ Enviar mensagem',
-  sending: 'Enviando…',
-  sent: '✓ Mensagem enviada',
-  error: '▸ Tentar de novo',
-};
+const SUBMIT_LABEL: Record<Status, string> = ui.contact.submit;
 
 export default function Contact() {
   const ref = useScrollReveal();
@@ -41,7 +37,7 @@ export default function Contact() {
     // No Formspree id configured (local dev, forks): hand the message to the visitor's mail app
     if (!FORM_ENDPOINT) {
       const data = new FormData(form);
-      const subject = `Contato pelo portfólio — ${data.get('name')}`;
+      const subject = `${ui.contact.mailSubject} — ${data.get('name')}`;
       const body = `${data.get('message')}\n\n${data.get('name')} · ${data.get('email')}`;
       window.location.href =
         `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -69,15 +65,15 @@ export default function Contact() {
     <section id="contact" ref={ref} className="rv section">
       <div className="container contact__inner">
         <div className="hw-label" style={{ marginBottom: 32 }}>
-          <span className="hw-led" /> Contato // Mensagem
+          <span className="hw-led" /> {ui.contact.label}
         </div>
 
         <div className="contact__grid">
           <div className="contact__intro">
             <h2 className="contact__headline">
-              <span>Quer conversar?</span>
-              <span>Minha caixa de entrada</span>
-              <span className="contact__headline-accent">está aberta.</span>
+              <span>{ui.contact.headline[0]}</span>
+              <span>{ui.contact.headline[1]}</span>
+              <span className="contact__headline-accent">{ui.contact.headline[2]}</span>
             </h2>
 
             <div className="contact__reach">
@@ -98,7 +94,7 @@ export default function Contact() {
                   </a>
                 ))}
                 <a href={profile.resumeUrl} className="social-dark" download="Thayana-Classo-CV.pdf">
-                  CV (PDF) ↓
+                  {ui.contact.resume}
                 </a>
               </div>
             </div>
@@ -146,10 +142,10 @@ export default function Contact() {
             </button>
 
             <p className="contact__status" role="status" aria-live="polite">
-              {status === 'sent' && 'Recebi sua mensagem e respondo em breve.'}
+              {status === 'sent' && ui.contact.sent}
               {status === 'error' && (
                 <>
-                  Não consegui enviar agora. Escreva direto para{' '}
+                  {ui.contact.errorPrefix}{' '}
                   <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
                 </>
               )}

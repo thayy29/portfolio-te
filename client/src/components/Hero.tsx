@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { profile } from '../content/profile';
+import { ui } from '../content/ui';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
 import Globe from './Globe';
@@ -58,7 +59,7 @@ export default function Hero() {
         {/* Headline */}
         <div className="hero__layer" style={{ ...depth(22), width: '100%' }}>
           <div className="hw-label" style={{ marginBottom: 12 }}>
-            <span className="hw-led" /> Dev {'//'} Front-end &amp; Mobile
+            <span className="hw-led" /> {ui.hero.label}
           </div>
           <h1 className="hero__headline">
             {profile.headline.map((line) => (
@@ -71,10 +72,10 @@ export default function Hero() {
         {/* CTAs */}
         <div className="hero__layer" style={{ ...depth(12), display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <a href="#projects" className="btn-primary">
-            ▸ Ver Projetos
+            {ui.hero.viewProjects}
           </a>
           <a href={profile.resumeUrl} className="btn-ghost" download="Thayana-Classo-CV.pdf">
-            ↓ Baixar CV
+            {ui.hero.downloadResume}
           </a>
         </div>
 

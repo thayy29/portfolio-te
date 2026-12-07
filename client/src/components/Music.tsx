@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useSpotifyPlaylists } from '../hooks/useSpotifyPlaylists';
+import { ui } from '../content/ui';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
 
@@ -30,12 +31,12 @@ function SpotifyPanel() {
       <span className="hw-screw" style={{ top: 10, right: 10 }} />
 
       <div>
-        <h3 className="music__title">Playlists</h3>
-        <p className="music__text">O que eu escuto, do deep house ao jazz japonês. Escolha uma capa.</p>
+        <h3 className="music__title">{ui.music.playlistsTitle}</h3>
+        <p className="music__text">{ui.music.playlistsText}</p>
 
-        {loading && <p className="music__status">Carregando playlists...</p>}
+        {loading && <p className="music__status">{ui.music.playlistsLoading}</p>}
         {!loading && playlists.length === 0 && (
-          <p className="music__status">Não foi possível carregar as playlists agora.</p>
+          <p className="music__status">{ui.music.playlistsError}</p>
         )}
 
         <div className="music__covers">
@@ -70,7 +71,7 @@ function SpotifyPanel() {
         {selected && (
           <iframe
             key={selected.id}
-            title={`Playlist ${selected.title} no Spotify`}
+            title={`Playlist ${selected.title} ${ui.music.spotifySuffix}`}
             src={`https://open.spotify.com/embed/playlist/${selected.id}`}
             allow={IFRAME_ALLOW}
             loading="lazy"
@@ -89,10 +90,10 @@ function SoundCloudPanel() {
 
       <div className="music__intro">
         <div>
-          <h3 className="music__title">Produção</h3>
-          <p className="music__text">As faixas que eu produzo, das mais recentes às mais antigas.</p>
+          <h3 className="music__title">{ui.music.productionTitle}</h3>
+          <p className="music__text">{ui.music.productionText}</p>
           <a href={SOUNDCLOUD_PROFILE} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            Ouvir no SoundCloud ↗
+            {ui.music.listenSoundcloud}
           </a>
         </div>
 
@@ -108,7 +109,7 @@ function SoundCloudPanel() {
 
       <div className="music__player">
         <iframe
-          title="Faixas de Thayana no SoundCloud"
+          title={ui.music.soundcloudTitle}
           src={SOUNDCLOUD_PLAYER}
           allow={IFRAME_ALLOW}
           loading="lazy"
@@ -125,10 +126,10 @@ export default function Music() {
   return (
     <section id="music" ref={ref} className="rv section container music">
       <div className="hw-label" style={{ marginBottom: 32 }}>
-        <span className="hw-led" /> Música // Som
+        <span className="hw-led" /> {ui.music.label}
       </div>
 
-      <h2 className="music__heading">Música</h2>
+      <h2 className="music__heading">{ui.music.title}</h2>
 
       <div className="music__panels">
         <SpotifyPanel />

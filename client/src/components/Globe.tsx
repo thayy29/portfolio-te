@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { GLOBE_POINTS, LAND_MASK_BASE64 } from '../data/landMask';
+import { ui } from '../content/ui';
 
 const DEG = Math.PI / 180;
 const SAO_PAULO: [number, number] = [-23.55, -46.63];
@@ -235,7 +236,7 @@ export default function Globe() {
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label="Globo terrestre girando, com São Paulo em destaque"
+        aria-label={ui.globe.label}
         style={{ display: 'block', width: '100%', height: '100%' }}
       />
     </div>

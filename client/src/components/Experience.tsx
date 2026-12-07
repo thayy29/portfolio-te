@@ -1,5 +1,6 @@
 import React from 'react';
 import { experience } from '../content/experience';
+import { ui } from '../content/ui';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function Experience() {
@@ -8,10 +9,10 @@ export default function Experience() {
   return (
     <section id="experience" ref={ref} className="rv section container">
       <div className="hw-label" style={{ marginBottom: 32 }}>
-        <span className="hw-led" /> Experiência {'//'} Carreira
+        <span className="hw-led" /> {ui.experience.label}
       </div>
 
-      <h2 className="experience__title">Experiência</h2>
+      <h2 className="experience__title">{ui.experience.title}</h2>
 
       <ol className="experience__list">
         {experience.map((job) => (
@@ -38,7 +39,7 @@ export default function Experience() {
             </ul>
 
             {job.stack && job.stack.length > 0 && (
-              <ul className="project-card__stack" aria-label="Tecnologias">
+              <ul className="project-card__stack" aria-label={ui.experience.stackLabel}>
                 {job.stack.map((tech) => (
                   <li key={tech}>{tech}</li>
                 ))}
