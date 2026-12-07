@@ -4,11 +4,11 @@
  */
 export const profile = {
   name: 'Thayana',
-  headline:
-    'Interfaces React e React Native para operações que não podem parar: logística, saúde e varejo.',
+  /** Two lines on purpose: greeting with name, then the role */
+  headline: ['Oi, eu sou a Thayana,', 'desenvolvedora front-end e mobile.'],
+  intro: 'Crio apps em React e React Native para saúde, varejo e logística desde 2020.',
   role: 'Desenvolvedora Front-end e Mobile',
   employer: 'Avanade',
-  since: 2020,
   location: 'São Paulo, BR',
   avatarUrl: 'https://github.com/thayy29.png',
   links: {

@@ -183,6 +183,8 @@ main { overflow-x: clip; }
   margin: 0 0 16px; max-width: 24ch;
   text-wrap: balance;
 }
+.hero__headline-line { display: block; }
+.hero__headline-line + .hero__headline-line { opacity: 0.55; }
 .hero__role {
   font-size: clamp(15px, 1.4vw, 18px);
   opacity: 0.7; line-height: 1.6; margin: 0; max-width: 560px;
