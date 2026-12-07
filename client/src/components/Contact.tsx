@@ -79,18 +79,24 @@ export default function Contact() {
               <span className="contact__headline-accent">próximo projeto</span>
             </h2>
 
-            <div className="contact__socials">
-              {SOCIALS.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-dark"
-                >
-                  {social.label} ↗
-                </a>
-              ))}
+            <div className="contact__reach">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="contact__email">
+                {CONTACT_EMAIL}
+              </a>
+
+              <div className="contact__socials">
+                {SOCIALS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-dark"
+                  >
+                    {social.label} ↗
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
