@@ -699,7 +699,7 @@ body::before {
 /* === Buttons === */
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--accent); color: #F2F0EB;
+  background: var(--accent); color: #1A1A1A;
   padding: 14px 28px; border-radius: 6px; border: none;
   font-family: 'Space Mono', monospace; font-size: 11px;
   letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;
