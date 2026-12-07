@@ -175,6 +175,19 @@ main { overflow-x: clip; }
   display: flex; flex-direction: column;
   align-items: flex-start; gap: 28px;
 }
+/* The value proposition leads; the role line says who and where */
+.hero__headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700; line-height: 1.12; letter-spacing: -0.015em;
+  margin: 0 0 16px; max-width: 24ch;
+  text-wrap: balance;
+}
+.hero__role {
+  font-size: clamp(15px, 1.4vw, 18px);
+  opacity: 0.7; line-height: 1.6; margin: 0; max-width: 560px;
+  text-wrap: balance;
+}
 .hero__avatar {
   position: relative;
   width: clamp(100px, 10vw, 130px); aspect-ratio: 1 / 1;
@@ -229,6 +242,35 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .repo-card { animation: none; }
 }
+
+/* Curated project cards */
+.projects__title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3vw, 36px); font-weight: 700; margin: 0 0 40px;
+}
+.project-card { display: flex; flex-direction: column; gap: 16px; padding: 28px 24px 20px; }
+.project-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.project-card__name {
+  margin: 0; font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
+}
+.project-card__summary { margin: 0; flex: 1; font-size: 15px; line-height: 1.55; opacity: 0.75; }
+.project-card__stack {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 0; padding: 0; list-style: none;
+}
+.project-card__stack li {
+  font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.04em;
+  padding: 4px 8px; border-radius: 4px; background: var(--badge-bg);
+}
+.project-card__links {
+  display: flex; gap: 20px; padding-top: 14px;
+  border-top: 1px solid var(--divider);
+  font-family: 'Space Mono', monospace; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.project-card__links a { color: inherit; text-decoration: none; position: relative; z-index: 1; }
+.project-card__links a:hover, .project-card__links a:focus-visible { color: var(--accent); }
 
 /* === Scroll parallax: vars come from useScrollVars, fallbacks are the resting state === */
 /* Tags settle into their row before reaching reading height */
