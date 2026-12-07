@@ -125,10 +125,10 @@ export default function Music() {
   return (
     <section id="music" ref={ref} className="rv section container music">
       <div className="hw-label" style={{ marginBottom: 32 }}>
-        <span className="hw-led" /> Music // Som
+        <span className="hw-led" /> Música // Som
       </div>
 
-      <h2 className="music__heading">Music</h2>
+      <h2 className="music__heading">Música</h2>
 
       <div className="music__panels">
         <SpotifyPanel />
