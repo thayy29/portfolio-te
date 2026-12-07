@@ -125,6 +125,18 @@ SPOTIFY_PLAYLIST_IDS=      # Opcional — IDs de playlists públicas, separados 
 PORT=3001
 ```
 
+O client tem o próprio `.env` (o Vite lê da pasta `client/`):
+
+```bash
+cp client/.env.example client/.env
+```
+
+```env
+VITE_FORMSPREE_ID=         # Opcional — id do formulário no Formspree (o trecho depois de /f/)
+```
+
+Sem `VITE_FORMSPREE_ID`, o formulário de contato abre o app de e-mail do visitante com a mensagem preenchida. Em produção, cadastre a variável no painel da Vercel.
+
 ### 4. Rode em desenvolvimento
 
 ```bash
@@ -182,6 +194,7 @@ O servidor Express serve os arquivos estáticos do client em produção.
 | **SoundCloud oEmbed** | `soundcloud.com/oembed` | Nenhuma | 15 min |
 | **Spotify oEmbed** | `open.spotify.com/oembed` | Nenhuma | 1 h |
 | **Open-Meteo** | `api.open-meteo.com/v1/forecast` | Nenhuma | Client-side |
+| **Formspree** | `formspree.io/f/{id}` | Id do formulário (público) | — |
 
 ---
 

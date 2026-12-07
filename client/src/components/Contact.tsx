@@ -14,15 +14,54 @@ const SOCIALS = [
   { href: 'https://soundcloud.com/classocls', label: 'SoundCloud' },
 ];
 
+const CONTACT_EMAIL = 'thayana.cs@gmail.com';
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID;
+const FORM_ENDPOINT = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : null;
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+const SUBMIT_LABEL: Record<Status, string> = {
+  idle: '▸ Enviar mensagem',
+  sending: 'Enviando…',
+  sent: '✓ Mensagem enviada',
+  error: '▸ Tentar de novo',
+};
+
 export default function Contact() {
   const ref = useScrollReveal();
   useScrollVars(ref);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
+    if (status === 'sending') return;
+    const form = e.currentTarget;
+
+    // No Formspree id configured (local dev, forks): hand the message to the visitor's mail app
+    if (!FORM_ENDPOINT) {
+      const data = new FormData(form);
+      const subject = `Contato pelo portfólio — ${data.get('name')}`;
+      const body = `${data.get('message')}\n\n${data.get('name')} · ${data.get('email')}`;
+      window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      form.reset();
+      setStatus('sent');
+      setTimeout(() => setStatus('idle'), 5000);
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+    }
   };
 
   return (
@@ -40,18 +79,24 @@ export default function Contact() {
               <span className="contact__headline-accent">próximo projeto</span>
             </h2>
 
-            <div className="contact__socials">
-              {SOCIALS.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-dark"
-                >
-                  {social.label} ↗
-                </a>
-              ))}
+            <div className="contact__reach">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="contact__email">
+                {CONTACT_EMAIL}
+              </a>
+
+              <div className="contact__socials">
+                {SOCIALS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-dark"
+                  >
+                    {social.label} ↗
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -78,9 +123,33 @@ export default function Contact() {
               </label>
             ))}
 
-            <button type="submit" className="btn-primary contact__submit" aria-live="polite">
-              {sent ? '✓ Enviado!' : '▸ Enviar mensagem'}
+            {/* Honeypot: invisible to people, bots fill it and Formspree drops the submission */}
+            <input
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="contact__honeypot"
+            />
+
+            <button
+              type="submit"
+              className="btn-primary contact__submit"
+              disabled={status === 'sending'}
+            >
+              {SUBMIT_LABEL[status]}
             </button>
+
+            <p className="contact__status" role="status" aria-live="polite">
+              {status === 'sent' && 'Recebi sua mensagem e respondo em breve.'}
+              {status === 'error' && (
+                <>
+                  Não consegui enviar agora. Escreva direto para{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                </>
+              )}
+            </p>
           </form>
         </div>
       </div>
