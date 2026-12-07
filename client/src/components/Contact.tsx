@@ -6,7 +6,7 @@ import { profile } from '../content/profile';
 const FIELDS = [
   { name: 'name', label: 'Seu nome', type: 'text', autoComplete: 'name' },
   { name: 'email', label: 'Seu e-mail', type: 'email', autoComplete: 'email' },
-  { name: 'message', label: 'Conte sobre a ideia', type: 'textarea' },
+  { name: 'message', label: 'Sua mensagem', type: 'textarea' },
 ];
 
 const SOCIALS = [
