@@ -25,23 +25,25 @@ export default function Experience() {
                 {job.role}
                 <span className="experience-card__company">{job.company}</span>
               </h3>
-              <p className="experience-card__summary">{job.summary}</p>
+              {job.summary && <p className="experience-card__summary">{job.summary}</p>}
             </header>
 
             <ul className="experience-card__highlights">
               {job.highlights.map((item) => (
                 <li key={item.text}>
-                  <span className="experience-card__context">{item.context}</span>
+                  {item.context && <span className="experience-card__context">{item.context}</span>}
                   <p>{item.text}</p>
                 </li>
               ))}
             </ul>
 
-            <ul className="project-card__stack" aria-label="Tecnologias">
-              {job.stack.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
+            {job.stack && job.stack.length > 0 && (
+              <ul className="project-card__stack" aria-label="Tecnologias">
+                {job.stack.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>

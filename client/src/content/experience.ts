@@ -1,6 +1,6 @@
 export interface Highlight {
   /** Sector and platform only: client names stay out of the site */
-  context: string;
+  context?: string;
   text: string;
 }
 
@@ -8,9 +8,9 @@ export interface Experience {
   company: string;
   role: string;
   period: string;
-  summary: string;
+  summary?: string;
   highlights: Highlight[];
-  stack: string[];
+  stack?: string[];
 }
 
 /**
