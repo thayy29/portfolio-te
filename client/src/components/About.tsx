@@ -4,12 +4,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
 import { profile } from '../content/profile';
 
-const BIO =
-  'Desenvolvedora frontend apaixonada por criar interfaces que combinam ' +
-  'design minimalista com engenharia robusta. Experiência com React, ' +
-  'TypeScript e o ecossistema moderno de desenvolvimento web. ' +
-  'Produtora musical nas horas vagas.';
-const BIO_WORDS = BIO.split(' ');
+const BIO_WORDS = profile.bio.split(' ');
 
 type Stat = (typeof profile.stats)[number];
 

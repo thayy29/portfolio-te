@@ -7,6 +7,12 @@ export const profile = {
   /** Two lines on purpose: greeting with name, then the role */
   headline: ['Oi, eu sou a Thayana,', 'desenvolvedora front-end e mobile.'],
   intro: 'Crio apps em React e React Native para saúde, varejo e logística desde 2020.',
+  /** About section text; words light up one by one on scroll */
+  bio:
+    'Desenvolvedora frontend apaixonada por criar interfaces que combinam ' +
+    'design minimalista com engenharia robusta. Experiência com React, ' +
+    'TypeScript e o ecossistema moderno de desenvolvimento web. ' +
+    'Produtora musical nas horas vagas.',
   role: 'Desenvolvedora Front-end e Mobile',
   employer: 'Avanade',
   location: 'São Paulo, BR',
