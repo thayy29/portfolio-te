@@ -243,6 +243,43 @@ main { overflow-x: clip; }
   .repo-card { animation: none; }
 }
 
+/* Experience */
+.experience__title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3vw, 36px); font-weight: 700; margin: 0 0 40px;
+}
+.experience__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.experience-card {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 48px; padding: 36px 32px 28px;
+}
+.experience-card__head { display: flex; flex-direction: column; gap: 10px; }
+.experience-card__period {
+  font-family: 'Space Mono', monospace; font-size: 12px;
+  letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65;
+}
+.experience-card__role {
+  margin: 0; font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+}
+.experience-card__company { display: block; margin-top: 2px; font-weight: 500; opacity: 0.6; }
+.experience-card__summary { margin: 4px 0 0; font-size: 15px; line-height: 1.55; opacity: 0.75; }
+.experience-card__highlights {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.experience-card__highlights li { padding-left: 16px; border-left: 2px solid var(--accent); }
+.experience-card__highlights p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; }
+.experience-card__context {
+  font-family: 'Space Mono', monospace; font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65;
+}
+.experience-card > .project-card__stack { grid-column: 2; }
+@media (max-width: 760px) {
+  .experience-card { grid-template-columns: 1fr; padding: 32px 22px 24px; }
+  .experience-card > .project-card__stack { grid-column: 1; }
+}
+
 /* Curated project cards */
 .projects__title {
   font-family: 'Space Grotesk', sans-serif;
