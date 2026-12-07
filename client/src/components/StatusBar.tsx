@@ -35,10 +35,6 @@ export default function StatusBar() {
           ? `${weatherIcon(weather.weatherCode)} São Paulo ${weather.temperature}°C`
           : '☀ São Paulo 24°C'}
       </span>
-      <span className="desktop-only" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span className="hw-led" style={{ width: 4, height: 4 }} /> SYS.OK
-      </span>
-      <span className="desktop-only">V.2.0</span>
       <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <span style={{
           width: 4, height: 4, borderRadius: '50%',

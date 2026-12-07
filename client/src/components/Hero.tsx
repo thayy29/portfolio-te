@@ -52,17 +52,6 @@ export default function Hero() {
                 }}
               />
             )}
-            {/* Level badge */}
-            <span style={{
-              position: 'absolute', bottom: -4, right: -4,
-              background: 'var(--accent)', color: '#F2F0EB',
-              fontFamily: "'Space Mono', monospace",
-              fontSize: 9, fontWeight: 700,
-              padding: '2px 8px', borderRadius: 10,
-              letterSpacing: '0.05em',
-            }}>
-              LV.29
-            </span>
           </div>
         </div>
 
