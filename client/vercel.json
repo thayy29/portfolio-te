@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://thayana-portfolio-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/en",
+      "destination": "/en/index.html"
     }
   ]
 }
