@@ -34,8 +34,18 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!FORM_ENDPOINT || status === 'sending') return;
+    if (status === 'sending') return;
     const form = e.currentTarget;
+
+    // No Formspree id configured (local dev, forks): hand the message to the visitor's mail app
+    if (!FORM_ENDPOINT) {
+      const data = new FormData(form);
+      const subject = `Contato pelo portfólio — ${data.get('name')}`;
+      const body = `${data.get('message')}\n\n${data.get('name')} · ${data.get('email')}`;
+      window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
 
     setStatus('sending');
     try {
