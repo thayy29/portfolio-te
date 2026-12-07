@@ -102,6 +102,6 @@
 
 ---
 
-## 8. Coautoria com IA
+## 8. Autoria
 
-- Manter o trailer `Co-Authored-By: Claude` quando o Claude escrever o código. Transparência sobre uso de IA é um ponto a favor.
+- Não adicionar trailers de coautoria (`Co-Authored-By`, links de sessão) nem rodapés de ferramentas em commits, PRs, código ou textos do site.
