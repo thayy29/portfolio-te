@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSpotifyPlaylists } from '../hooks/useSpotifyPlaylists';
-import { ui } from '../content/ui';
+import { ui } from '../content';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
 

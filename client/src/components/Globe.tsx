@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { GLOBE_POINTS, LAND_MASK_BASE64 } from '../data/landMask';
-import { ui } from '../content/ui';
+import { ui } from '../content';
 
 const DEG = Math.PI / 180;
 const SAO_PAULO: [number, number] = [-23.55, -46.63];

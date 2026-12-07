@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { profile } from '../content/profile';
-import { ui } from '../content/ui';
+import { profile, ui } from '../content';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
 import Globe from './Globe';

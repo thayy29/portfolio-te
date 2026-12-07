@@ -1,6 +1,5 @@
 import React from 'react';
-import { experience } from '../content/experience';
-import { ui } from '../content/ui';
+import { experience, ui } from '../content';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function Experience() {

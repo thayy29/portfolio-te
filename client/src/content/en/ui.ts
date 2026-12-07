@@ -1,14 +1,10 @@
+import type { UiCopy } from '../ui';
+
 /**
  * English interface copy for /en: labels, buttons, statuses and accessible names.
- * Mirrors the Portuguese strings that live in the components today.
+ * Same shape as content/ui.ts, so TypeScript flags any missing string.
  */
-export const uiEn = {
-  meta: {
-    title: 'Thayana — Front-end and Mobile Developer',
-    description:
-      "Hi, I'm Thayana, a front-end and mobile developer. I've been building React and " +
-      'React Native apps for healthcare, retail, and logistics since 2020.',
-  },
+export const uiEn: UiCopy = {
   nav: {
     label: 'Main',
     home: 'Back to top',
@@ -37,6 +33,7 @@ export const uiEn = {
     label: 'Projects // Selected work',
     title: 'Projects',
     stackLabel: 'Technologies',
+    liveStatus: 'Live',
     live: 'View live ↗',
     code: 'Code ↗',
   },
@@ -51,8 +48,10 @@ export const uiEn = {
     playlistsText: 'What I listen to, from deep house to Japanese jazz. Pick a cover.',
     playlistsLoading: 'Loading playlists...',
     playlistsError: "Couldn't load the playlists right now.",
+    spotifySuffix: 'on Spotify',
     productionTitle: 'Production',
     productionText: 'My own tracks, newest first.',
+    listenSoundcloud: 'Listen on SoundCloud ↗',
     soundcloudTitle: "Thayana's tracks on SoundCloud",
   },
   contact: {
@@ -80,4 +79,4 @@ export const uiEn = {
   globe: {
     label: 'Spinning globe with São Paulo highlighted',
   },
-} as const;
+};

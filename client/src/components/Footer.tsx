@@ -1,6 +1,6 @@
 import React from 'react';
 import Logo from './Logo';
-import { ui } from '../content/ui';
+import { ui } from '../content';
 
 export default function Footer() {
   const year = new Date().getFullYear();

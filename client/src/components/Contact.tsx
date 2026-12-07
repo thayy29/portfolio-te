@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
-import { profile } from '../content/profile';
-import { ui } from '../content/ui';
+import { profile, ui } from '../content';
 
 const FIELDS = [
   { name: 'name', label: ui.contact.fields.name, type: 'text', autoComplete: 'name' },

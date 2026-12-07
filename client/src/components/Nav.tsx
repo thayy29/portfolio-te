@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Logo from './Logo';
 import { useTheme } from '../hooks/useTheme';
-import { ui } from '../content/ui';
+import { ui } from '../content';
 
 const LINKS = [
   { href: '#experience', label: ui.nav.links.experience },

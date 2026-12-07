@@ -1,6 +1,5 @@
 import React from 'react';
-import { projects } from '../content/projects';
-import { ui } from '../content/ui';
+import { projects, ui } from '../content';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
 

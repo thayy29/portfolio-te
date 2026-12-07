@@ -2,8 +2,7 @@ import React, { useRef } from 'react';
 import { useAnimatedCounter } from '../hooks/useAnimatedCounter';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
-import { profile } from '../content/profile';
-import { ui } from '../content/ui';
+import { profile, ui } from '../content';
 
 const BIO_WORDS = profile.bio.split(' ');
 
