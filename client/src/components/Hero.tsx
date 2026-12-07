@@ -69,12 +69,14 @@ export default function Hero() {
         {/* Headline */}
         <div className="hero__layer" style={{ ...depth(22), width: '100%' }}>
           <div className="hw-label" style={{ marginBottom: 12 }}>
-            <span className="hw-led" /> {profile.name} {'//'} Front-end &amp; Mobile
+            <span className="hw-led" /> Dev {'//'} Front-end &amp; Mobile
           </div>
-          <h1 className="hero__headline">{profile.headline}</h1>
-          <p className="hero__role">
-            {profile.role} · {profile.employer} · desde {profile.since}
-          </p>
+          <h1 className="hero__headline">
+            {profile.headline.map((line) => (
+              <span key={line} className="hero__headline-line">{line}</span>
+            ))}
+          </h1>
+          <p className="hero__role">{profile.intro}</p>
         </div>
 
         {/* CTAs */}
