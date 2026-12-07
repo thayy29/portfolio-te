@@ -7,6 +7,7 @@ import StatusBar from './components/StatusBar';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Ticker from './components/Ticker';
+import Experience from './components/Experience';
 import TechStack from './components/TechStack';
 import Projects from './components/Projects';
 import About from './components/About';
@@ -29,6 +30,7 @@ export default function App() {
       <main>
         <Hero />
         <Ticker />
+        <Experience />
         <TechStack />
         <Projects />
         <About />
