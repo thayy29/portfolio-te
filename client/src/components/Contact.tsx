@@ -6,7 +6,7 @@ import { profile } from '../content/profile';
 const FIELDS = [
   { name: 'name', label: 'Seu nome', type: 'text', autoComplete: 'name' },
   { name: 'email', label: 'Seu e-mail', type: 'email', autoComplete: 'email' },
-  { name: 'message', label: 'Conte sobre a ideia', type: 'textarea' },
+  { name: 'message', label: 'Sua mensagem', type: 'textarea' },
 ];
 
 const SOCIALS = [
@@ -75,9 +75,9 @@ export default function Contact() {
         <div className="contact__grid">
           <div className="contact__intro">
             <h2 className="contact__headline">
-              <span>Vamos falar</span>
-              <span>sobre o seu</span>
-              <span className="contact__headline-accent">próximo projeto</span>
+              <span>Quer conversar?</span>
+              <span>Minha caixa de entrada</span>
+              <span className="contact__headline-accent">está aberta.</span>
             </h2>
 
             <div className="contact__reach">
