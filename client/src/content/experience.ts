@@ -47,4 +47,14 @@ export const experience: Experience[] = [
     ],
     stack: ['React', 'React Native', 'TypeScript', 'Storybook', 'Design System', 'Azure DevOps'],
   },
+  {
+    company: 'Vitrio',
+    role: 'Desenvolvedora Front-end Júnior',
+    period: '2019 — 2021',
+    highlights: [
+      {
+        text: 'Criação e manutenção de landing pages, inclusive durante as campanhas de Black Friday.',
+      },
+    ],
+  },
 ];
