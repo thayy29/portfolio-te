@@ -9,10 +9,9 @@ export const profile = {
   intro: 'Crio apps em React e React Native para saúde, varejo e logística desde 2020.',
   /** About section text; words light up one by one on scroll */
   bio:
-    'Desenvolvedora frontend apaixonada por criar interfaces que combinam ' +
-    'design minimalista com engenharia robusta. Experiência com React, ' +
-    'TypeScript e o ecossistema moderno de desenvolvimento web. ' +
-    'Produtora musical nas horas vagas.',
+    'Trabalhei com marketing antes de virar desenvolvedora. Hoje faço apps ' +
+    'web e mobile para saúde e varejo. Também produzo música eletrônica, e o ' +
+    'Rumo, meu projeto pessoal, é um app para quem produz.',
   role: 'Desenvolvedora Front-end e Mobile',
   employer: 'Avanade',
   location: 'São Paulo, BR',
