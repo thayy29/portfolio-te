@@ -117,6 +117,16 @@ export default function Contact() {
               </label>
             ))}
 
+            {/* Honeypot: invisible to people, bots fill it and Formspree drops the submission */}
+            <input
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="contact__honeypot"
+            />
+
             <button
               type="submit"
               className="btn-primary contact__submit"
