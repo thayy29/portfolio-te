@@ -16,6 +16,8 @@ body {
   --accent: #FF6B2C;
   /* Darker orange for small text: #FF6B2C on cream is only 2.5:1 (WCAG AA asks 4.5:1) */
   --accent-text: #B53A0A;
+  /* Slightly darker orange for large display text (WCAG AA asks 3:1 there) */
+  --accent-large: #E25012;
   --card: #FFFFFF;
   --card-b: rgba(26,26,26,0.06);
   --nav: rgba(242,240,235,0.88);
@@ -77,6 +79,7 @@ body {
 body.dark {
   --bg: #0A0A0A;
   --accent-text: #FF6B2C;
+  --accent-large: #FF6B2C;
   --text: #E8E6E1;
   --card: #111111;
   --card-b: rgba(242,240,235,0.06);
@@ -337,7 +340,7 @@ main { overflow-x: clip; }
   display: block;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 48px; font-weight: 700; line-height: 1.15;
-  color: var(--accent);
+  color: var(--accent-large);
 }
 .about__stat-value--text { font-size: 34px; line-height: 1.6; }
 .about__stat-label {
@@ -383,7 +386,7 @@ body::before {
   font-weight: 700; line-height: 1.02; letter-spacing: -0.02em;
 }
 .contact__headline span { display: block; }
-.contact__headline-accent { color: var(--accent); }
+.contact__headline-accent { color: var(--accent-large); }
 .contact__reach { display: flex; flex-direction: column; gap: 16px; }
 .contact__email {
   align-self: flex-start;
