@@ -10,7 +10,7 @@ const FIELDS = [
 
 const SOCIALS = [
   { href: 'https://github.com/thayy29', label: 'GitHub' },
-  { href: 'https://linkedin.com', label: 'LinkedIn' },
+  { href: 'https://www.linkedin.com/in/thaysoares/', label: 'LinkedIn' },
   { href: 'https://soundcloud.com/classocls', label: 'SoundCloud' },
 ];
 
