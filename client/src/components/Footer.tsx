@@ -23,7 +23,7 @@ export default function Footer() {
           textTransform: 'uppercase', opacity: 0.3,
         }}
       >
-        © {year} Thayana · Built with ♥
+        © {year} Thayana · Feito com ♥
       </span>
     </footer>
   );

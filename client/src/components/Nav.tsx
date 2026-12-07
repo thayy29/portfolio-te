@@ -6,7 +6,7 @@ const LINKS = [
   { href: '#experience', label: 'Experiência' },
   { href: '#projects', label: 'Projetos' },
   { href: '#about', label: 'Sobre' },
-  { href: '#music', label: 'Music' },
+  { href: '#music', label: 'Música' },
   { href: '#contact', label: 'Contato' },
 ];
 
