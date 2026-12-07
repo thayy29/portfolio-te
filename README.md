@@ -15,7 +15,6 @@ Portfolio pessoal inspirado na estética hardware do **Teenage Engineering KO II
 - **3-Color Palette** — Cream (`#F2F0EB`), Near-black (`#1A1A1A`), Orange (`#FF6B2C`)
 - **Dark/Light Theme** — Toggle com persistência em localStorage
 - **Conteúdo curado** — Apresentação e projetos em `client/src/content/`, versionados no repositório: o site nunca abre vazio se uma API estiver lenta ou fora do ar
-- **GitHub Integration** — Contadores reais via GitHub API
 - **SoundCloud Widget** — Player discreto com músicas via oEmbed API (desktop)
 - **Seção Music** — Playlists públicas com o embed oficial do Spotify e últimas faixas com o widget oficial do SoundCloud
 - **Animated Counters** — Contadores animados com easing para dados reais do GitHub
@@ -54,7 +53,6 @@ portfolio-te/
 │   │   │   └── projects.ts    # Projetos em destaque
 │   │   ├── hooks/             # Custom React hooks
 │   │   │   ├── useAnimatedCounter.ts  # Contador com easing
-│   │   │   ├── useGitHub.ts           # Profile GitHub (contadores)
 │   │   │   ├── useScrollReveal.ts     # IntersectionObserver
 │   │   │   ├── useSoundCloud.ts       # oEmbed SoundCloud
 │   │   │   ├── useTheme.ts            # Dark/light toggle
