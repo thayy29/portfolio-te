@@ -5,15 +5,15 @@
 
 /** Short list shown as floating tags. */
 export const stackTags: string[] = [
-  'React', 'TypeScript', 'Next.js', 'Node.js', 'JavaScript',
-  'CSS3', 'Sass', 'Tailwind', 'GraphQL', 'REST',
-  'Git', 'Docker', 'AWS', 'Figma', 'Vite',
+  'React', 'React Native', 'TypeScript', 'JavaScript',
+  'HTML5', 'CSS3', 'Tailwind', 'styled-components',
+  'Storybook', 'GraphQL', 'REST', 'Git',
 ];
 
 /** Longer list scrolling in the ticker. */
 export const tickerKeywords: string[] = [
-  'React', 'TypeScript', 'Node.js', 'Next.js', 'JavaScript', 'CSS3',
-  'GraphQL', 'REST API', 'Git', 'Docker', 'AWS', 'Figma',
-  'HTML5', 'Sass', 'Tailwind', 'PostgreSQL', 'MongoDB', 'Redis',
-  'CI/CD', 'Agile', 'TDD', 'Vite',
+  'React', 'React Native', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3',
+  'Tailwind CSS', 'styled-components', 'Storybook', 'Design System',
+  'Microfrontends', 'GraphQL', 'REST API', 'SQL Server', 'Node.js',
+  'Expo', 'Vite', 'Git', 'Azure DevOps', 'Biome', 'GitHub Copilot',
 ];
