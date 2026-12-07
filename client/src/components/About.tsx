@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
-import { useGitHubProfile } from '../hooks/useGitHub';
 import { useAnimatedCounter } from '../hooks/useAnimatedCounter';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
+import { profile } from '../content/profile';
 
 const BIO =
   'Desenvolvedora frontend apaixonada por criar interfaces que combinam ' +
@@ -11,8 +11,24 @@ const BIO =
   'Produtora musical nas horas vagas.';
 const BIO_WORDS = BIO.split(' ');
 
+type Stat = (typeof profile.stats)[number];
+
+/* Numbers count up when they scroll into view; text values show as they are */
+function StatValue({ stat }: { stat: Stat }) {
+  const counter = useAnimatedCounter('value' in stat ? stat.value : 0, 1400);
+
+  if ('text' in stat) {
+    return <span className="about__stat-value about__stat-value--text">{stat.text}</span>;
+  }
+  return (
+    <span ref={counter.ref as React.RefObject<HTMLSpanElement>} className="about__stat-value">
+      {counter.count}
+      {'suffix' in stat ? stat.suffix : ''}
+    </span>
+  );
+}
+
 export default function About() {
-  const { profile } = useGitHubProfile();
   const ref = useScrollReveal();
   const trackRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -20,28 +36,6 @@ export default function About() {
   useScrollVars(statsRef);
 
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 769;
-
-  /* Calculate real years from GitHub created_at */
-  const yearsOnGitHub = profile?.created_at
-    ? Math.floor(
-        (Date.now() - new Date(profile.created_at).getTime()) /
-        (365.25 * 24 * 60 * 60 * 1000)
-      )
-    : 8;
-
-  const repoCount = profile?.public_repos ?? 30;
-  const followers = profile?.followers ?? 0;
-
-  /* Animated counters */
-  const yearsCounter = useAnimatedCounter(yearsOnGitHub, 1500);
-  const reposCounter = useAnimatedCounter(repoCount, 1800);
-  const followersCounter = useAnimatedCounter(followers, 1200);
-
-  const stats = [
-    { label: 'Anos no GitHub', counter: yearsCounter },
-    { label: 'Repositórios', counter: reposCounter },
-    { label: 'Seguidores', counter: followersCounter },
-  ];
 
   return (
     <section id="about" ref={ref} className="rv about">
@@ -74,16 +68,16 @@ export default function About() {
         </div>
       </div>
 
-      {/* Stats with animated counters */}
+      {/* Career numbers, counting up on scroll */}
       <div ref={statsRef} className="section container" style={{ paddingBlockStart: 0 }}>
         <div style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
           gap: 20,
         }}>
-          {stats.map(({ label, counter }, i) => (
+          {profile.stats.map((stat, i) => (
             <div
-              key={label}
+              key={stat.label}
               className="hw-panel about__stat"
               style={{
                 padding: 28, textAlign: 'center',
@@ -92,24 +86,8 @@ export default function About() {
             >
               <span className="hw-screw" style={{ top: 8, left: 8 }} />
               <span className="hw-screw" style={{ top: 8, right: 8 }} />
-              <span
-                ref={counter.ref as React.RefObject<HTMLSpanElement>}
-                style={{
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  fontSize: 48, fontWeight: 700,
-                  color: 'var(--accent)',
-                  display: 'block',
-                }}
-              >
-                {counter.count}
-              </span>
-              <span style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: 10, letterSpacing: '0.15em',
-                textTransform: 'uppercase', opacity: 0.5,
-              }}>
-                {label}
-              </span>
+              <StatValue stat={stat} />
+              <span className="about__stat-label">{stat.label}</span>
             </div>
           ))}
         </div>
