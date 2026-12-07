@@ -14,6 +14,8 @@ body {
   --bg: #F2F0EB;
   --text: #1A1A1A;
   --accent: #FF6B2C;
+  /* Darker orange for small text: #FF6B2C on cream is only 2.5:1 (WCAG AA asks 4.5:1) */
+  --accent-text: #B53A0A;
   --card: #FFFFFF;
   --card-b: rgba(26,26,26,0.06);
   --nav: rgba(242,240,235,0.88);
@@ -74,6 +76,7 @@ body {
 
 body.dark {
   --bg: #0A0A0A;
+  --accent-text: #FF6B2C;
   --text: #E8E6E1;
   --card: #111111;
   --card-b: rgba(242,240,235,0.06);
@@ -409,7 +412,7 @@ body::before {
 .field__index {
   position: absolute; left: 0; top: 22px;
   font-family: 'Space Mono', monospace; font-size: 11px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .field__input {
   display: block; width: 100%;
@@ -433,7 +436,7 @@ body::before {
   transform: translateY(-20px) scale(0.72);
   opacity: 1;
 }
-.field__input:focus ~ .field__label { color: var(--accent); }
+.field__input:focus ~ .field__label { color: var(--accent-text); }
 
 @media (max-width: 900px) {
   .contact__grid { grid-template-columns: minmax(0, 1fr); }
@@ -678,7 +681,7 @@ body::before {
 .hw-label {
   font-family: 'Space Mono', monospace;
   font-size: 10px; letter-spacing: 0.15em;
-  text-transform: uppercase; color: var(--accent); opacity: 0.5;
+  text-transform: uppercase; color: var(--accent-text);
   display: flex; align-items: center; gap: 8px;
 }
 .hw-label::after { content: ''; flex: 1; height: 1px; background: var(--divider); }
@@ -737,7 +740,7 @@ body::before {
   background: var(--badge-bg); color: var(--badge-c);
 }
 .badge-live {
-  background: rgba(255,107,44,0.1); color: var(--accent);
+  background: rgba(255,107,44,0.1); color: var(--accent-text);
   animation: badge-glow 3s ease-in-out infinite;
 }
 .badge-live::before {
