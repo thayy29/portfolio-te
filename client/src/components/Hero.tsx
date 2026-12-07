@@ -91,7 +91,7 @@ export default function Hero() {
 
         {/* Badges */}
         <div className="hero__layer" style={{ ...depth(6), display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <span className="badge badge-live">Disponível</span>
+          <span className="badge">React · React Native</span>
           <span className="badge">
             {profile.location}
           </span>
