@@ -181,6 +181,17 @@ main { overflow-x: clip; }
   margin: 5px; /* room for the ring, which overflows by 5px */
   animation: avatar-float 4s ease-in-out infinite;
 }
+/* Shown when the avatar image can't load (GitHub down, rate limit, offline) */
+.hero__avatar-fallback {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  background: var(--text); color: var(--bg);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(40px, 4vw, 52px); font-weight: 700;
+  user-select: none;
+}
 .hero__globe {
   width: 100%; max-width: 560px; justify-self: end;
   /* Sinks and grows as the text rises, opening depth between the two sides */

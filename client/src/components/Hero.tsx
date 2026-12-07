@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useGitHubProfile } from '../hooks/useGitHub';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useScrollVars } from '../hooks/useScrollVars';
@@ -9,6 +9,12 @@ const depth = (value: number) => ({ '--depth': value } as React.CSSProperties);
 
 export default function Hero() {
   const { profile } = useGitHubProfile();
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const displayName = profile?.name || 'Thayana';
+  const initial = displayName.trim().charAt(0).toUpperCase();
+
+  // A new URL (e.g. the real avatar arriving after the fallback) deserves a fresh try
+  useEffect(() => setAvatarFailed(false), [profile?.avatar_url]);
   const revealRef = useScrollReveal();
   useScrollVars(revealRef);
 
@@ -34,15 +40,22 @@ export default function Hero() {
                 transform="rotate(-90 70 70)"
               />
             </svg>
-            <img
-              src={profile?.avatar_url || 'https://github.com/thayy29.png'}
-              alt={profile?.name || 'Thayana'}
-              style={{
-                width: '100%', height: '100%',
-                borderRadius: '50%', objectFit: 'cover',
-                border: '3px solid var(--card)',
-              }}
-            />
+            {avatarFailed ? (
+              <div className="hero__avatar-fallback" role="img" aria-label={displayName}>
+                {initial}
+              </div>
+            ) : (
+              <img
+                src={profile?.avatar_url || 'https://github.com/thayy29.png'}
+                alt={displayName}
+                onError={() => setAvatarFailed(true)}
+                style={{
+                  width: '100%', height: '100%',
+                  borderRadius: '50%', objectFit: 'cover',
+                  border: '3px solid var(--card)',
+                }}
+              />
+            )}
             {/* Level badge */}
             <span style={{
               position: 'absolute', bottom: -4, right: -4,
